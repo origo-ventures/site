@@ -15,7 +15,8 @@ window.ORIGO_SITE = {
         "facebook": "#",
         "instagram": "#",
         "showWhatsapp": true,
-        "whatsapp": "+880 1719221497"
+        "whatsapp": "+880 1719221497",
+        "analyticsId": "G-JJY0EWC0W1"
     },
     "founder": {
         "name": "Nazmus Shams",
