@@ -3,6 +3,8 @@
 
 <head>
   <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; frame-src https://www.google.com https://www.youtube-nocookie.com; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com; form-action 'self' https://script.google.com; base-uri 'self'; object-src 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="description" content="About Origo Ventures.">
   <meta name="theme-color" content="#080808">
@@ -72,7 +74,7 @@
           <figure class="founder-photo">
             <!-- Put the photo at assets/images/founder/founder.jpg (shows automatically) -->
             <img id="founder-img" data-fallback="assets/images/founder/founder.jpg" alt="Founder"
-              onerror="this.outerHTML='<div class=&quot;ph portrait&quot;>Photo</div>'">
+              data-err="photo">
           </figure>
           <div class="founder-body">
             <div class="work-meta" id="founder-role">Founder <span>/ Origo Ventures</span></div>
@@ -83,7 +85,7 @@
               <div class="qr-box">
                 <!-- Put the QR at assets/images/founder/qr-code.png (shows automatically) -->
                 <img id="qr-img" data-fallback="assets/images/founder/qr-code.png" alt="Scan QR code"
-                  onerror="this.outerHTML='<span>QR<br>Code</span>'">
+                  data-err="qr">
               </div>
               <div class="qr-text"><b data-c="about.qrTitle">Scan to connect</b><span data-c="about.qrText">Point your phone camera at the code.</span></div>
             </div>

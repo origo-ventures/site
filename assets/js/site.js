@@ -41,7 +41,7 @@
       var tags = (v.tags && v.tags.length) ? '<div class="tags">' + v.tags.map(function (t) { return "<span>" + esc(t) + "</span>"; }).join("") + "</div>" : "";
       var stats = (v.stats && v.stats.length) ? '<div class="mini-stats">' + v.stats.slice(0, 3).map(function (s) { return "<div><b>" + esc(s.value) + "</b><span>" + esc(s.label) + "</span></div>"; }).join("") + "</div>" : "";
       var meta = esc(v.year || "") + (v.category ? " <span>/ " + esc(v.category) + "</span>" : "");
-      return '<div class="work-item"><div class="work-media"><img src="' + esc(src) + '" alt="' + esc(v.name) + '" loading="lazy" onerror="__ph(this,\'' + n + '\')"></div>' +
+      return '<div class="work-item"><div class="work-media"><img src="' + esc(src) + '" alt="' + esc(v.name) + '" loading="lazy" data-ph="' + n + '"></div>' +
         '<div class="work-body"><div class="work-meta">' + meta + "</div><h2>" + esc(v.name) + "</h2><p>" + esc(v.description || "") + "</p>" + tags + stats + "</div></div>";
     }).join("");
     if (!V.length) { var sec = hv.closest("section"); if (sec) sec.hidden = true; }

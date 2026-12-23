@@ -422,3 +422,49 @@ a.cap{color:inherit}
 .wa-float{position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:900;width:54px;height:54px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 6px 20px rgba(0,0,0,.45);transition:transform .2s}
 .wa-float:hover{transform:scale(1.07)}
 @media (max-width:640px){.wa-float{width:50px;height:50px;right:14px}}
+
+/* ---------- Home slider ---------- */
+.hero.hero-slider{padding:0;display:block;min-height:0}
+.hs-track{display:grid;min-height:100vh;min-height:100svh}
+.hs-slide{grid-area:1/1;position:relative;min-height:100vh;min-height:100svh;opacity:0;visibility:hidden;transition:opacity .7s ease,visibility 0s linear .7s}
+.hs-slide.is-active{opacity:1;visibility:visible;transition:opacity .7s ease}
+.hs-brand{display:flex;align-items:flex-end;padding:170px 0 96px}
+.hs-photo{display:block;color:inherit;overflow:hidden;background:#0b0b0b}
+.hs-bg{position:absolute;inset:-6%;background-size:cover;background-position:center;filter:blur(30px) brightness(.5);opacity:0;transition:opacity .4s}
+.hs-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center}
+.hs-photo.is-contain .hs-img{object-fit:contain}
+.hs-photo.is-contain .hs-bg{opacity:1}
+.hs-photo.hs-missing .hs-img{display:none}
+.hs-scrim{position:absolute;inset:0;pointer-events:none;background:linear-gradient(to bottom,rgba(8,8,8,.6),transparent 26%,transparent 52%,rgba(8,8,8,.78))}
+.hs-cap{position:absolute;left:max(28px,calc((100% - var(--max))/2));right:28px;bottom:104px;display:flex;align-items:center;gap:16px;font-size:clamp(18px,2.6vw,30px);font-weight:500;line-height:1.2;letter-spacing:-.01em;color:#fff;max-width:760px}
+.hs-cap i{font-style:normal;flex:none;width:44px;height:44px;border:1px solid rgba(255,255,255,.5);border-radius:50%;display:grid;place-items:center;font-size:18px;transition:.2s}
+a.hs-photo:hover .hs-cap i,a.hs-photo:focus-visible .hs-cap i{background:#fff;color:#080808}
+.hs-ctrl{position:absolute;left:0;right:0;bottom:22px;z-index:5;display:flex;justify-content:center;align-items:center;gap:10px;pointer-events:none}
+.hs-ctrl>*{pointer-events:auto}
+.hs-arrow{width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.28);background:rgba(8,8,8,.35);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);display:grid;place-items:center;cursor:pointer;transition:.2s}
+.hs-arrow svg{width:20px;height:20px;fill:none;stroke:#fff;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.hs-arrow:hover{background:#fff}.hs-arrow:hover svg{stroke:#080808}
+.hs-dots{display:flex;align-items:center}
+.hs-dots button{background:none;border:0;padding:20px 4px;cursor:pointer}
+.hs-dots b{display:block;position:relative;width:26px;height:3px;background:rgba(255,255,255,.3);overflow:hidden}
+.hs-dots i{position:absolute;inset:0;background:#fff;transform:scaleX(0);transform-origin:left}
+.hs-dots .on i{animation:hs-fill var(--hs-dur,5s) linear forwards}
+.hero.is-paused .hs-dots .on i{animation-play-state:paused}
+@keyframes hs-fill{to{transform:scaleX(1)}}
+.hs-ctrl button:focus-visible,a.hs-photo:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+@media (max-width:980px){.hs-brand{padding-top:140px}}
+@media (max-width:700px){
+  .hs-brand{padding:120px 0 84px}
+  .hs-cap{left:20px;right:20px;bottom:84px}
+  .hs-cap i{width:38px;height:38px}
+  .hs-dots b{width:22px}
+}
+@media (hover:none){.hs-arrow{display:none}}
+@media (prefers-reduced-motion:reduce){.hs-slide,.hs-slide.is-active{transition:none}.hs-dots .on i{animation:none;transform:scaleX(1)}}
+
+/* ---------- Company social buttons ---------- */
+.co-social{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.co-soc{width:44px;height:44px;border:1px solid var(--line);display:grid;place-items:center;color:var(--text);transition:.2s}
+.co-soc svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.co-soc svg circle[r=".6"]{fill:currentColor}
+.co-soc:hover,.co-soc:focus-visible{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}

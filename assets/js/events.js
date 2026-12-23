@@ -24,7 +24,7 @@
   /* If a photo file is missing, swap in the placeholder box automatically */
   window.__ph = (img, label) => { const d = document.createElement("div"); d.className = "ph"; d.textContent = label; img.replaceWith(d); };
   /* Photo = e.image if set, otherwise assets/images/events/event-<position>.jpg (event-1.jpg = first event) */
-  const photo = (src, alt, label) => `<img src="${esc(src)}" alt="${esc(alt)}" loading="lazy" onerror="__ph(this,'${label}')">`;
+  const photo = (src, alt, label) => `<img src="${esc(src)}" alt="${esc(alt)}" loading="lazy" data-ph="${label}">`;
   const media = (e, i) => photo(e.image || `assets/images/events/event-${i + 1}.jpg`, e.title, num(i));
   const tags = e => (e.tags && e.tags.length) ? `<div class="tags">${e.tags.map(t => `<span>${esc(t)}</span>`).join("")}</div>` : "";
   const stats = e => (e.stats && e.stats.length) ? `<div class="mini-stats">${e.stats.slice(0, 3).map(s => `<div><b>${esc(s.value)}</b><span>${esc(s.label)}</span></div>`).join("")}</div>` : "";

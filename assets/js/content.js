@@ -42,7 +42,7 @@
   /* ---------- shared pieces ---------- */
   function photo(path, alt, label, cls) {
     if (!path) return '<div class="ph">' + esc(label) + "</div>";
-    return '<img' + (cls ? ' class="' + cls + '"' : "") + ' src="' + esc(src(path)) + '" alt="' + esc(alt || "") + '" loading="lazy" onerror="__ph(this,\'' + esc(label) + '\')">';
+    return '<img' + (cls ? ' class="' + cls + '"' : "") + ' src="' + esc(src(path)) + '" alt="' + esc(alt || "") + '" loading="lazy" data-ph="' + esc(label) + '">';
   }
   function btn(b, ghost) {
     if (!b || !b.text) return "";
@@ -71,7 +71,7 @@
   /* ---------- event projects (NDA, Collab ...) ---------- */
   function projectHTML(p) {
     var cols = colN(p.cols, 3);
-    var logo = p.logo ? '<img class="nda-logo" src="' + esc(src(p.logo)) + '" alt="' + esc(p.title) + ' logo" onerror="this.hidden=true">' : "";
+    var logo = p.logo ? '<img class="nda-logo" src="' + esc(src(p.logo)) + '" alt="' + esc(p.title) + ' logo" data-err-hide="1">' : "";
     var cards = one(p.events).filter(function (e) { return e && e.name; }).map(function (e, i) {
       var inner = '<div class="work-media nda-media">' + photo(e.image, e.name, pad(i)) + '</div><div class="nda-body"><div class="work-meta">' +
         (p.numbers === false ? "" : pad(i) + " ") + "<span>" + (p.numbers === false ? "" : "/ ") + esc(p.title) + "</span></div><h3>" + esc(e.name) + "</h3>" +
@@ -268,14 +268,14 @@
       root.innerHTML = '<section class="page-hero"><div class="container"><p class="lead">Preview loading…</p></div></section>';
       window.addEventListener("message", function (e) {
         var d = e.data;
-        if (!d || d.type !== "origo-preview" || e.source !== window.parent) return;
+        if (!d || d.type !== "origo-preview" || e.source !== window.parent || e.origin !== window.location.origin) return;
         IMGMAP = d.images || {};
         if (d.site) S = d.site;
         if (d.events) EV = d.events;
         if (d.projects) PR = d.projects;
         mount(d.page || {}, true);
       });
-      try { window.parent.postMessage({ type: "origo-preview-ready" }, "*"); } catch (err) { /* ignore */ }
+      try { window.parent.postMessage({ type: "origo-preview-ready" }, window.location.origin); } catch (err) { /* ignore */ }
     } else {
       var pg = pages.filter(function (p) { return p.slug === cur; })[0];
       if (!pg) {

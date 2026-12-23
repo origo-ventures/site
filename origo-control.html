@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-jhVI2SXN/XJwSTxeHf3K+db/Iz7vSzvBEjyO4x/Jef8=' https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://*.githubusercontent.com; font-src 'self' data:; frame-src 'self'; connect-src 'self' https://api.github.com https://*.githubusercontent.com; form-action 'none'; base-uri 'none'; object-src 'none'">
 <title>Origo Control Panel</title>
 <style>
 :root{--bg:#0b0b0b;--panel:#141414;--line:#2a2a2a;--text:#f2f2ee;--muted:#9a9a94;--accent:#b07a4b;--ok:#4aa36a;--err:#d9534f}
@@ -535,8 +537,20 @@ input:focus,textarea:focus,select:focus{outline:none;border-color:var(--accent)}
         { key: 'name', label: 'Company name', type: 'text' }, { key: 'website', label: 'Website link', type: 'url', ph: 'https://…' },
         { key: 'buttonText', label: 'Button text', type: 'text', ph: 'Visit Website' }, { key: 'highlight', label: 'Highlight line', type: 'group', fields: [{ key: 'label', label: 'Label e.g. Focus', type: 'text' }, { key: 'value', label: 'Value', type: 'text' }] },
         { key: 'tags', label: 'Tags (comma separated)', type: 'tags' }, { key: 'description', label: 'Description (blank line between paragraphs)', type: 'paras' },
-        { key: 'imageFit', label: 'Photo style', type: 'select', options: { cover: 'Photo (fills the frame)', contain: 'Logo (shown whole, with padding)' } }, { key: 'image', label: 'Photo / Logo', type: 'image' }
+        { key: 'imageFit', label: 'Photo style', type: 'select', options: { cover: 'Photo (fills the frame)', contain: 'Logo (shown whole, with padding)' } }, { key: 'image', label: 'Photo / Logo', type: 'image' },
+        { key: 'social', label: 'Social buttons (a button shows when it has a link AND is ticked)', type: 'group', fields: [
+          { key: 'facebook', label: 'Facebook link', type: 'url', ph: 'https://facebook.com/…' }, { key: 'facebookOn', label: 'Show Facebook button', type: 'bool', def: true },
+          { key: 'instagram', label: 'Instagram link', type: 'url', ph: 'https://instagram.com/…' }, { key: 'instagramOn', label: 'Show Instagram button', type: 'bool', def: true },
+          { key: 'youtube', label: 'YouTube link', type: 'url', ph: 'https://youtube.com/…' }, { key: 'youtubeOn', label: 'Show YouTube button', type: 'bool', def: true },
+          { key: 'tiktok', label: 'TikTok link', type: 'url', ph: 'https://tiktok.com/@…' }, { key: 'tiktokOn', label: 'Show TikTok button', type: 'bool', def: true }
+        ] }
       ] },
+    { id: 'slider', group: 'Content', title: 'Home slider', file: 'slider-data.js', varName: 'ORIGO_SLIDER', kind: 'listobj', list: 'slides', dir: 'slider', item: 'Slide', tk: 'caption', optional: true,
+      intro: 'The Home page slider. Slide 1 is always the "Origo Ventures" title (edit its text under Page text). Add your photos here: landscape or portrait both work. Leave this list empty to show only the title.',
+      head: [{ key: 'seconds', label: 'Auto-play', type: 'select', options: { '5': 'Change every 5 seconds', '4': 'Change every 4 seconds', '7': 'Change every 7 seconds', '10': 'Change every 10 seconds', '0': 'No auto-play (swipe / arrows only)' } }],
+      blank: { image: '', caption: '', link: '', fit: 'auto' },
+      fields: [{ key: 'image', label: 'Photo (landscape or portrait)', type: 'image' }, { key: 'caption', label: 'Caption (optional)', type: 'text' }, { key: 'link', label: 'Link (optional, page or https://…) - makes the slide clickable', type: 'url' },
+        { key: 'fit', label: 'Photo fit', type: 'select', options: { auto: 'Automatic (recommended)', cover: 'Always fill the screen', contain: 'Always show the whole photo' } }] },
     { id: 'ventures', group: 'Content', title: 'Home ventures', file: 'site-data.js', varName: 'ORIGO_SITE', kind: 'listobj', list: 'ventures', dir: 'ventures', conv: 'assets/images/companies/company-%d.jpg', item: 'Venture', tk: 'name',
       intro: 'The "Selected Ventures" blocks on the Home page.',
       head: [{ key: 'venturesIntro', label: 'Intro line next to the heading', type: 'textarea', rows: 2 }],
@@ -832,7 +846,7 @@ input:focus,textarea:focus,select:focus{outline:none;border-color:var(--accent)}
         var imgs = (j.tree || []).filter(function (t) { return t.type === 'blob' && /^assets\/images\/.+\.(jpg|jpeg|png|webp)$/i.test(t.path); });
         var used = {};
         ['content-data.js', 'events-data.js', 'nda-data.js', 'companies-data.js', 'site-data.js', 'pages-data.js', 'projects-data.js'].forEach(function () { });
-        var names = ['content-data.js', 'events-data.js', 'nda-data.js', 'companies-data.js', 'site-data.js', 'pages-data.js', 'projects-data.js'];
+        var names = ['content-data.js', 'events-data.js', 'nda-data.js', 'companies-data.js', 'site-data.js', 'pages-data.js', 'projects-data.js', 'slider-data.js'];
         for (var i = 0; i < names.length; i++) { try { var f = await loadFile(names[i]); gather(f.data, used); } catch (e) { /* missing optional file */ } }
         var D = function (n) { var f = S.files['assets/js/' + n]; return f ? f.data : null; };
         var pad2 = function (n) { return String(n).padStart(2, '0'); };

@@ -3,6 +3,8 @@
 
 <head>
   <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; frame-src https://www.google.com https://www.youtube-nocookie.com; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com; form-action 'self' https://script.google.com; base-uri 'self'; object-src 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="description" content="Origo Ventures — building ventures and creating possibilities.">
   <meta name="theme-color" content="#080808">
@@ -45,7 +47,9 @@
   </header>
   <main>
 
-    <section class="hero">
+    <section class="hero hero-slider" id="home-hero" aria-roledescription="carousel" aria-label="Origo Ventures">
+      <div class="hs-track">
+      <div class="hs-slide hs-brand is-active">
       <div class="container">
         <div class="eyebrow reveal" data-c="home.heroEyebrow">Origo Ventures · Dhaka</div>
         <h1 class="reveal" data-c-title="home.heroTitle">Building<br><em>what comes</em><br>next.</h1>
@@ -54,6 +58,8 @@
             businesses and new ventures.</p>
           <div class="btn-row"><a class="btn" href="companies.html" data-c="home.heroBtn1.text" data-c-href="home.heroBtn1.link">Companies</a><a class="btn ghost" href="events.html" data-c="home.heroBtn2.text" data-c-href="home.heroBtn2.link">Events</a></div>
         </div>
+      </div>
+      </div>
       </div>
     </section>
 
@@ -165,6 +171,8 @@
 <script src="assets/js/content-data.js"></script>
 <script src="assets/js/pages-data.js"></script>
 <script src="assets/js/content.js"></script>
+<script src="assets/js/slider-data.js"></script>
+<script src="assets/js/slider.js"></script>
 <script src="assets/js/script.js"></script>
 </body>
 

@@ -1,3 +1,38 @@
+/* ---------- Security guards (frame-busting, safe links, image fallbacks without inline handlers) ---------- */
+(function () {
+  /* never let another website show this site inside a frame (clickjacking); the control panel preview is same-origin and allowed */
+  if (window.top !== window.self) {
+    try { void window.top.location.href; }
+    catch (e) { document.documentElement.style.display = "none"; try { window.top.location = window.self.location; } catch (_) { /* ignore */ } }
+  }
+
+  /* links may only be http(s), mailto, tel, sms or relative; anything else (javascript:, data:, vbscript:) becomes # */
+  var OK = /^(https?|mailto|tel|sms):/i, SCHEME = /^[a-z][a-z0-9+.\-]*:/i;
+  function unsafe(h) { var n = String(h || "").replace(/[\u0000-\u0020\u007f-\u009f]/g, ""); return SCHEME.test(n) && !OK.test(n); }
+  function cleanLinks(root) {
+    (root || document).querySelectorAll("a[href],area[href]").forEach(function (el) { if (unsafe(el.getAttribute("href"))) el.setAttribute("href", "#"); });
+    (root || document).querySelectorAll("form[action]").forEach(function (el) { if (unsafe(el.getAttribute("action"))) el.removeAttribute("action"); });
+  }
+  cleanLinks();
+  new MutationObserver(function () { cleanLinks(); }).observe(document.documentElement, { childList: true, subtree: true, attributes: true, attributeFilter: ["href", "action"] });
+  document.addEventListener("click", function (e) {
+    var a = e.target && e.target.closest && e.target.closest("a[href]");
+    if (a && unsafe(a.getAttribute("href"))) { e.preventDefault(); a.setAttribute("href", "#"); }
+  }, true);
+
+  /* broken photo -> placeholder (replaces inline onerror handlers, which a strict Content-Security-Policy blocks) */
+  function fail(img) {
+    if (img.dataset.phDone) return; img.dataset.phDone = "1";
+    if (img.hasAttribute("data-ph")) { var d = document.createElement("div"); d.className = "ph"; d.textContent = img.getAttribute("data-ph"); img.replaceWith(d); }
+    else if (img.hasAttribute("data-err-hide")) { img.hidden = true; }
+    else if (img.dataset.err === "photo") { var p = document.createElement("div"); p.className = "ph portrait"; p.textContent = "Photo"; img.replaceWith(p); }
+    else if (img.dataset.err === "qr") { var q = document.createElement("span"); q.innerHTML = "QR<br>Code"; img.replaceWith(q); }
+  }
+  document.addEventListener("error", function (e) { if (e.target && e.target.tagName === "IMG") fail(e.target); }, true);
+  function sweep() { document.querySelectorAll("img[data-ph],img[data-err],img[data-err-hide]").forEach(function (i) { if (i.complete && i.naturalWidth === 0 && i.getAttribute("src")) fail(i); }); }
+  document.addEventListener("DOMContentLoaded", sweep); window.addEventListener("load", sweep);
+})();
+
 
 document.addEventListener("DOMContentLoaded", () => {
   const header = document.querySelector(".site-header");
